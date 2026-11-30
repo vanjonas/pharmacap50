@@ -85,7 +85,7 @@ sh = list(csv.DictReader(io.StringIO(get(SHILLER))))
 monthly, divy = [], []
 for r in sh:
     y, m = int(r["Date"][:4]), int(r["Date"][5:7])
-    p, d = float(r["SP500"]), float(r["Dividend"])
+    p, d = float(r["SP500"] or 0), float(r["Dividend"] or 0)   # 最新月份上游可能留空
     if p <= 0:
         continue
     monthly.append((y * 10000 + m * 100 + 15, p))   # Shiller 是月均价,放在月中
